@@ -261,6 +261,7 @@ class MastodonClient private constructor(
     val blocks get() = BlocksMethod(this)
     val bookmarks get() = BookmarksMethod(this)
     val favourites get() = FavouritesMethod(this)
+    val filters get() = FiltersMethod(this)
     val followRequests get() = FollowRequestsMethod(this)
     val followedTags get() = FollowedTagsMethod(this)
     val follows get() = FollowsMethod(this)
