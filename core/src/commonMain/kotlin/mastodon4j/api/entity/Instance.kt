@@ -125,6 +125,9 @@ data class Instance(
 
         @SerialName("media_attachments")
         val mediaAttachments: MediaAttachments? = null,
+
+        @SerialName("polls")
+        val polls: Polls? = null,
     ) {
         @Serializable
         data class Statuses(
@@ -175,6 +178,31 @@ data class Instance(
             /** 動画ピクセル数上限 (width * height) */
             @SerialName("video_matrix_limit")
             val videoMatrixLimit: Long? = null,
+        )
+
+        /**
+         * インスタンスのアンケート作成上限。
+         * `/api/v1/instance` / `/api/v2/instance` の `configuration.polls` に対応。
+         *
+         * Mastodon のデフォルト値: 選択肢 4 個、1 選択肢 50 文字、期限 5 分〜30 日。
+         */
+        @Serializable
+        data class Polls(
+            /** 選択肢の最大数 */
+            @SerialName("max_options")
+            val maxOptions: Int? = null,
+
+            /** 1 選択肢あたりの最大文字数 */
+            @SerialName("max_characters_per_option")
+            val maxCharactersPerOption: Int? = null,
+
+            /** 締め切りまでの最短秒数 */
+            @SerialName("min_expiration")
+            val minExpiration: Int? = null,
+
+            /** 締め切りまでの最長秒数 */
+            @SerialName("max_expiration")
+            val maxExpiration: Int? = null,
         )
     }
 

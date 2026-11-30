@@ -70,6 +70,7 @@ class StatusesMethod(private val client: MastodonClient) {
         quotedStatusId: String? = null,
         quoteApprovalPolicy: String? = null,
         idempotencyKey: String? = null,
+        poll: PollParameter? = null,
     ): MastodonRequest<Status> {
         val params = Parameter().apply {
             append("status", status)
@@ -81,6 +82,7 @@ class StatusesMethod(private val client: MastodonClient) {
             quoteId?.let { append("quote_id", it) }
             quotedStatusId?.let { append("quoted_status_id", it) }
             quoteApprovalPolicy?.let { append("quote_approval_policy", it) }
+            poll?.let { appendPoll(it) }
         }
 
         val headers = idempotencyKey?.let { mapOf("Idempotency-Key" to it) }
@@ -108,6 +110,7 @@ class StatusesMethod(private val client: MastodonClient) {
         quotedStatusId: String? = null,
         quoteApprovalPolicy: String? = null,
         idempotencyKey: String? = null,
+        poll: PollParameter? = null,
     ): MastodonRequest<ScheduledStatus> {
         val params = Parameter().apply {
             append("status", status)
@@ -120,11 +123,23 @@ class StatusesMethod(private val client: MastodonClient) {
             quoteId?.let { append("quote_id", it) }
             quotedStatusId?.let { append("quoted_status_id", it) }
             quoteApprovalPolicy?.let { append("quote_approval_policy", it) }
+            poll?.let { appendPoll(it) }
         }
 
         val headers = idempotencyKey?.let { mapOf("Idempotency-Key" to it) }
 
         return client.createPostRequest<ScheduledStatus>("/api/v1/statuses", params, headers)
+    }
+
+    /**
+     * アンケートの指定を `poll[...]` 形式のパラメータとして追加する
+     */
+    private fun Parameter.appendPoll(poll: PollParameter) {
+        // List は "poll[options][]" として要素ごとに追加される
+        append("poll[options]", poll.options)
+        append("poll[expires_in]", poll.expiresIn)
+        poll.multiple?.let { append("poll[multiple]", it) }
+        poll.hideTotals?.let { append("poll[hide_totals]", it) }
     }
 
     /**
