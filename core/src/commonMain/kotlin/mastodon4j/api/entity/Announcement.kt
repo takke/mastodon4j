@@ -21,7 +21,14 @@ data class Announcement(
     @SerialName("statuses") val statuses: List<AnnouncementStatus> = emptyList(),
     @SerialName("tags") val tags: List<Tag> = emptyList(),
     @SerialName("emojis") val emojis: List<Emoji> = emptyList(),
-    @SerialName("reactions") val reactions: List<EmojiReaction> = emptyList()
+    @SerialName("reactions") val reactions: List<EmojiReaction> = emptyList(),
+    /**
+     * このお知らせに絵文字リアクションを付けられるか（Mastodon 5.0 以降）
+     *
+     * false のお知らせにリアクションを送ると 400 が返る。
+     * 5.0 より前のサーバーやフォークはこの項目を返さないので、その場合は付けられるものとして扱う。
+     */
+    @SerialName("reactions_allowed") val reactionsAllowed: Boolean = true,
 )
 
 @Serializable
